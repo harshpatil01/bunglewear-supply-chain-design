@@ -2,6 +2,8 @@ import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAx
 import { AlertTriangle } from "lucide-react";
 import { CRITERIA, clampRating, type Criterion, type ScoreResult, type Supplier, type Weights } from "@/lib/planner";
 import { Card } from "@/components/ui/card";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { UpdatesLabel } from "@/components/motion/UpdatesLabel";
 
 const COLORS: Record<Criterion, string> = {
   cost: "var(--chart-1)",
@@ -19,6 +21,7 @@ interface Props {
 }
 
 export function SourcingPanel({ suppliers, weights, scores, onRating, onWeight }: Props) {
+  const reduced = useReducedMotion();
   const total = CRITERIA.reduce((a, c) => a + Math.max(0, weights[c.key]), 0);
   const chartData = scores.map((s) => ({
     name: s.name.replace(" (fictional)", ""),
@@ -116,7 +119,10 @@ export function SourcingPanel({ suppliers, weights, scores, onRating, onWeight }
       </Card>
 
       <Card className="p-5 shadow-soft">
-        <h3 className="text-lg font-semibold">Score composition</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-lg font-semibold">Score composition</h3>
+          <UpdatesLabel />
+        </div>
         <p className="mb-4 text-sm text-muted-foreground">Each bar segment = normalized weight × (rating − 1) ÷ 4 × 100.</p>
         <div className="h-72" role="img" aria-label="Stacked bar chart of weighted score contributions per fictional supplier">
           <ResponsiveContainer width="100%" height="100%">
@@ -126,7 +132,7 @@ export function SourcingPanel({ suppliers, weights, scores, onRating, onWeight }
               <YAxis type="category" dataKey="name" width={130} tick={{ fontSize: 12 }} />
               <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8 }} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
-              {CRITERIA.map((c) => <Bar key={c.key} dataKey={c.label} stackId="a" fill={COLORS[c.key]} isAnimationActive={false} />)}
+              {CRITERIA.map((c) => <Bar key={c.key} dataKey={c.label} stackId="a" fill={COLORS[c.key]} isAnimationActive={!reduced} animationDuration={500} animationEasing="ease-out" />)}
             </BarChart>
           </ResponsiveContainer>
         </div>

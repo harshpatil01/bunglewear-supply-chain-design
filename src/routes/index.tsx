@@ -11,6 +11,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SourcingPanel } from "@/components/planner/SourcingPanel";
 import { ProductionPanel } from "@/components/planner/ProductionPanel";
 import { FlowPanel } from "@/components/planner/FlowPanel";
+import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
+import { UpdatesLabel } from "@/components/motion/UpdatesLabel";
 
 const TABS = ["sourcing", "production", "flow"] as const;
 type Tab = (typeof TABS)[number];
@@ -73,11 +75,11 @@ function Index() {
   const spread = scored.length ? Math.max(...scored) - Math.min(...scored) : null;
   const util = plan.valid && plan.totals.planned > 0 ? (plan.totals.demand / plan.totals.planned) * 100 : null;
 
-  const kpis = [
-    { label: "Suppliers compared", value: String(suppliers.length), note: spread === null ? "Set a weight to score" : `Score spread ${spread.toFixed(1)} pts` },
-    { label: "Annual demand (synthetic)", value: plan.valid ? plan.totals.demand.toLocaleString("en-US") : "—", note: `Volatility ±${volatility}%` },
-    { label: "Capacity utilization", value: util === null ? "—" : `${util.toFixed(0)}%`, note: plan.valid ? `Net ${plan.totals.gap >= 0 ? "+" : ""}${plan.totals.gap.toLocaleString("en-US")} units` : "Fix capacity input" },
-    { label: "Bottleneck months", value: plan.valid ? String(plan.totals.bottlenecks) : "—", note: "Daily target > capacity" },
+  const kpis: { label: string; value: number | null; format: (n: number) => string; note: string }[] = [
+    { label: "Suppliers compared", value: suppliers.length, format: (n) => n.toFixed(0), note: spread === null ? "Set a weight to score" : `Score spread ${spread.toFixed(1)} pts` },
+    { label: "Annual demand (synthetic)", value: plan.valid ? plan.totals.demand : null, format: (n) => Math.round(n).toLocaleString("en-US"), note: `Volatility ±${volatility}%` },
+    { label: "Capacity utilization", value: util, format: (n) => `${n.toFixed(0)}%`, note: plan.valid ? `Net ${plan.totals.gap >= 0 ? "+" : ""}${plan.totals.gap.toLocaleString("en-US")} units` : "Fix capacity input" },
+    { label: "Bottleneck months", value: plan.valid ? plan.totals.bottlenecks : null, format: (n) => n.toFixed(0), note: "Daily target > capacity" },
   ];
 
   return (
@@ -101,12 +103,15 @@ function Index() {
       </header>
 
       <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6">
-        <section aria-labelledby="summary" className="-mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <h2 id="summary" className="sr-only">Executive summary</h2>
+        <section aria-labelledby="summary" className="-mt-20 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex justify-end sm:col-span-2 lg:col-span-4">
+            <h2 id="summary" className="sr-only">Executive summary</h2>
+            <UpdatesLabel />
+          </div>
           {kpis.map((k) => (
             <Card key={k.label} className="p-4 shadow-soft">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{k.label}</p>
-              <p className="mt-1 font-mono text-2xl font-semibold">{k.value}</p>
+              <p className="mt-1 font-mono text-2xl font-semibold">{k.value === null ? "—" : <AnimatedNumber value={k.value} format={k.format} />}</p>
               <p className="text-xs text-muted-foreground">{k.note}</p>
             </Card>
           ))}

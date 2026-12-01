@@ -3,6 +3,9 @@ import { AlertTriangle } from "lucide-react";
 import type { PlanResult } from "@/lib/planner";
 import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { UpdatesLabel } from "@/components/motion/UpdatesLabel";
+import { CapacityIndicator } from "@/components/planner/CapacityIndicator";
 
 interface Props {
   plan: PlanResult;
@@ -17,6 +20,7 @@ interface Props {
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 export function ProductionPanel({ plan, capacityInput, volatility, workingDays, onCapacity, onVolatility, onWorkingDays }: Props) {
+  const reduced = useReducedMotion();
   return (
     <div className="grid gap-6 animate-fade-up">
       <Card className="grid gap-6 p-5 shadow-soft md:grid-cols-2">
@@ -50,12 +54,19 @@ export function ProductionPanel({ plan, capacityInput, volatility, workingDays, 
       {plan.valid && (
         <>
           <Card className="p-5 shadow-soft">
+            <CapacityIndicator plan={plan} />
+          </Card>
+
+          <Card className="p-5 shadow-soft">
             <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h3 className="text-lg font-semibold">Demand vs. planned output</h3>
                 <p className="text-sm text-muted-foreground">Synthetic 12-month horizon, units per month.</p>
               </div>
-              <p className="font-mono text-xs text-muted-foreground">{plan.totals.bottlenecks} bottleneck month(s)</p>
+              <div className="flex flex-col items-start gap-1 sm:items-end">
+                <UpdatesLabel />
+                <p className="font-mono text-xs text-muted-foreground">{plan.totals.bottlenecks} bottleneck month(s)</p>
+              </div>
             </div>
             <div className="h-80" role="img" aria-label="Chart comparing monthly synthetic demand with planned output">
               <ResponsiveContainer width="100%" height="100%">
@@ -65,8 +76,8 @@ export function ProductionPanel({ plan, capacityInput, volatility, workingDays, 
                   <YAxis tick={{ fontSize: 12 }} width={56} />
                   <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8 }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="plannedOutput" name="Planned output" fill="var(--chart-1)" radius={[4, 4, 0, 0]} animationDuration={300} />
-                  <Line dataKey="demand" name="Demand" stroke="var(--chart-2)" strokeWidth={3} dot={{ r: 3 }} animationDuration={300} />
+                  <Bar dataKey="plannedOutput" name="Planned output" fill="var(--chart-1)" radius={[4, 4, 0, 0]} isAnimationActive={!reduced} animationDuration={600} animationEasing="ease-out" />
+                  <Line dataKey="demand" name="Demand" stroke="var(--chart-2)" strokeWidth={3} dot={{ r: 3 }} isAnimationActive={!reduced} animationDuration={600} animationEasing="ease-out" />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -92,7 +103,7 @@ export function ProductionPanel({ plan, capacityInput, volatility, workingDays, 
                 </thead>
                 <tbody className="font-mono">
                   {plan.months.map((m, i) => (
-                    <tr key={m.month} className={`border-t border-border text-right ${m.bottleneck ? "bg-destructive/5" : ""}`}>
+                    <tr key={m.month} className={`border-t border-border text-right transition-colors duration-500 ${m.bottleneck ? "bg-destructive/5" : ""}`}>
                       <th scope="row" className="px-5 py-2.5 text-left font-sans font-medium">{m.month}</th>
                       <td className="px-3 py-2.5">{fmt(m.demand)}</td>
                       <td className="px-3 py-2.5">

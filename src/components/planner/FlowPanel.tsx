@@ -22,7 +22,7 @@ export function FlowPanel() {
 
   useEffect(() => {
     if (!playing) return;
-    const t = setInterval(() => setActive((a) => (a + 1) % STAGES.length), 2200);
+    const t = setInterval(() => setActive((a) => (a + 1) % STAGES.length), 3200);
     return () => clearInterval(t);
   }, [playing]);
 
@@ -66,14 +66,21 @@ export function FlowPanel() {
                   </span>
                 </button>
                 {i < STAGES.length - 1 && (
-                  <div aria-hidden className="absolute top-1/2 -right-3 hidden h-0.5 w-3 overflow-hidden bg-border md:block">
+                  <div aria-hidden className="absolute top-1/2 -right-3 hidden h-0.5 w-3 overflow-visible bg-border md:block">
                     <div className={`h-full bg-accent transition-all duration-700 ${i < active ? "w-full" : "w-0"}`} />
+                    {playing && i === active && <span data-testid="flow-signal" className="flow-signal" />}
                   </div>
                 )}
               </li>
             );
           })}
         </ol>
+
+        {/* Signal track: travels only while Play is on; stops on Pause or a stage click. */}
+        <div aria-hidden className="relative mt-4 h-1 overflow-hidden rounded-full bg-muted">
+          <div className="absolute inset-y-0 left-0 rounded-full bg-accent/60 transition-[width] duration-700 ease-out" style={{ width: `${((active + 1) / STAGES.length) * 100}%` }} />
+          {playing && <span key={active} className="flow-track-dot" style={{ left: `${(active / STAGES.length) * 100}%`, width: `${100 / STAGES.length}%` }} />}
+        </div>
 
         <div className="mt-6 rounded-lg bg-muted p-4" aria-live="polite">
           <p className="text-sm font-semibold">{current.title}</p>

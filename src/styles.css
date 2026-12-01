@@ -181,6 +181,29 @@
 @utility animate-fade-up {
   animation: fade-up 0.4s ease-out both;
 }
+/* Process explainer signal: only rendered while Play is active. */
+@keyframes flow-signal {
+  from { transform: translateX(-4px); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: translateX(12px); opacity: 0; }
+}
+.flow-signal {
+  position: absolute; top: 50%; left: 0; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 9999px; background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent);
+  animation: flow-signal 1.6s ease-in-out infinite;
+}
+@keyframes flow-track {
+  from { background-position: -40% 0; }
+  to { background-position: 140% 0; }
+}
+.flow-track-dot {
+  position: absolute; top: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent) no-repeat;
+  background-size: 40% 100%;
+  animation: flow-track 1.6s linear infinite;
+}
 @media (prefers-reduced-motion: reduce) {
+  .flow-signal, .flow-track-dot { animation: none; display: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

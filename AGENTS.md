@@ -33,3 +33,4 @@ use the editor.
 - All planning/scoring math lives in pure functions in `src/lib/planner.ts` with tests in `src/test/planner.test.ts` — keeps formulas transparent and testable.
 - All demo data is synthetic and fictional; never add real supplier identities, coursework data or numbers — content/IP constraint of the portfolio piece.
 - State is client-only (no backend); the active tab lives in the `?tab=` search param.
+- New motion must be tied to user input or the Play-controlled flow explainer, and check `useReducedMotion` (src/hooks/use-reduced-motion.tsx) — no simulated live data; accessibility.
