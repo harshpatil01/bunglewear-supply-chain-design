@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SourcingPanel } from "@/components/planner/SourcingPanel";
 import { ProductionPanel } from "@/components/planner/ProductionPanel";
 import { FlowPanel } from "@/components/planner/FlowPanel";
+import { CourseworkScope } from "@/components/planner/CourseworkScope";
 import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
 import { UpdatesLabel } from "@/components/motion/UpdatesLabel";
 
@@ -145,6 +146,8 @@ function Index() {
           </TabsContent>
           <TabsContent value="flow" className="mt-6"><FlowPanel /></TabsContent>
         </Tabs>
+
+        <CourseworkScope />
 
         <section aria-labelledby="demonstrates" className="grid gap-4">
           <h2 id="demonstrates" className="text-2xl font-semibold tracking-tight">What this demonstrates</h2>

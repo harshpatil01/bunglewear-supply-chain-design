@@ -13,6 +13,26 @@ Only the coursework's themes were reused (sourcing, supplier scorecards, demand 
 
 This is a prototype and learning exercise. It does not represent any real company or system and is not a deployed business tool.
 
+## Coursework scope vs. this demo
+
+The collaborative coursework covered the topics below. Only the topic names are listed; no figures, terms, names or claims from the original materials are reproduced. The original plan was a university exercise — it was not implemented and its results are not verified here.
+
+| Coursework topic | In this demo |
+| --- | --- |
+| Modular T-shirt product concept | Context only — generic fictional apparel brand, one aggregate product |
+| Sourcing criteria & supplier comparison | **Modelled** — fictional supplier scorecards with adjustable weights |
+| Negotiation topics | Context only |
+| Component cost structure | Context only — cost is a 1–5 rating, no prices |
+| Incoterms & inbound responsibilities | Context only — described in the process-flow explainer |
+| Demand-led purchasing | Partly — synthetic demand drives the plan; purchase quantities not derived |
+| Production planning & automation | Partly — capacity, shortfalls and bottlenecks modelled; automation not |
+| Quality checks | Context only — explainer stage |
+| Transport & warehousing | Context only — explainer stages |
+| DELMIA Apriso process concept | Context only — no software connected or simulated |
+| KPI & technology integration | Partly — synthetic KPI cards and charts; no system integration |
+
+The same breakdown appears in the app's "Coursework scope" section.
+
 ## Features
 
 - Executive summary with KPI cards (supplier score spread, synthetic annual demand, capacity utilization, bottleneck months).
