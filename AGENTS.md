@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All planning/scoring math lives in pure functions in `src/lib/planner.ts` with tests in `src/test/planner.test.ts` — keeps formulas transparent and testable.
+- All demo data is synthetic and fictional; never add real supplier identities, coursework data or numbers — content/IP constraint of the portfolio piece.
+- State is client-only (no backend); the active tab lives in the `?tab=` search param.
