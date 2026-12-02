@@ -25,10 +25,10 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Strategic Sourcing & Production Planner — Interactive Demo" },
-      { name: "description", content: "Learning prototype with synthetic data: weighted supplier scorecards, 12-month demand vs. capacity planning and a process-flow explainer." },
-      { property: "og:title", content: "Strategic Sourcing & Production Planner — Interactive Demo" },
-      { property: "og:description", content: "Supplier scorecards, demand/capacity reasoning and dashboard communication, built on synthetic data." },
+      { title: "BungleWear Sustainable Supply Chain Design — interactive demo" },
+      { name: "description", content: "BungleWear’s sustainable solar-modular T-shirt supply chain concept: supplier scoring, demand-based production planning against capacity, and sourcing to warehousing. Interactive learning demo with synthetic data." },
+      { property: "og:title", content: "BungleWear Sustainable Supply Chain Design — interactive demo" },
+      { property: "og:description", content: "BungleWear’s sustainable solar-modular T-shirt supply chain concept: supplier scoring, demand-based production planning against capacity, and sourcing to warehousing. Interactive learning demo with synthetic data." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -103,11 +103,11 @@ function Index() {
           <p className="mb-3 max-w-4xl text-xs leading-relaxed text-primary-foreground/75 sm:text-sm">
             University project (SRH Hamburg), Strategic Purchasing coursework, Dec 2024 – Jan 2025 · independently rebuilt as an interactive demo in 2026 with Lovable and AI assistance · synthetic data
           </p>
-          <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">Strategic Sourcing &amp; Production Planner</h1>
+          <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">BungleWear Sustainable Supply Chain Design</h1>
           <p className="mt-4 max-w-2xl text-base text-primary-foreground/85 sm:text-lg">
-            An interactive demo for a fictional apparel brand: score suppliers with transparent weights, test a 12-month demand plan against
-            daily capacity, and see where shortfalls appear — all recalculated as you type.
+            An end-to-end procurement and supply chain concept for a sustainable solar-modular T-shirt: supplier scoring and selection, demand-based production planning against capacity, and the flow from sourcing to warehousing.
           </p>
+          <p className="mt-2 max-w-2xl text-sm text-primary-foreground/75">BungleWear is the fictional brand invented by the student team; the T-shirt concept has a detachable solar module.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button variant="secondary" onClick={exportCsv} disabled={!plan.valid}><Download /> Export CSV</Button>
             <Button variant="outline" onClick={reset} className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"><RotateCcw /> Reset demo</Button>
@@ -164,8 +164,6 @@ function Index() {
           <TabsContent value="flow" className="mt-6"><FlowPanel /></TabsContent>
         </Tabs>
 
-        <CourseworkScope />
-
         <section aria-labelledby="demonstrates" className="grid gap-4">
           <h2 id="demonstrates" className="text-2xl font-semibold tracking-tight">What this demonstrates</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -183,6 +181,8 @@ function Index() {
             ))}
           </div>
         </section>
+
+        <CourseworkScope />
 
         <section aria-labelledby="formulas" className="grid gap-4">
           <div>
@@ -211,7 +211,7 @@ function Index() {
             <ul className="grid list-disc gap-1.5 pl-5 text-sm text-muted-foreground sm:grid-cols-2 sm:gap-x-8">
               <li>Fictional suppliers and synthetic numbers; outputs are illustrations, not business results.</li>
               <li>Ratings are subjective 1–5 inputs; the score is only as good as the weights chosen.</li>
-              <li>One aggregate product; no overtime or supplier lead-time constraints in the plan.</li>
+              <li>One aggregate solar-modular T-shirt product; no module-level calculations, overtime or supplier lead-time constraints in the plan.</li>
               <li>No inventory carry-over in the main plan; pre-build suggestions are independent what-ifs.</li>
               <li>Not connected to any real company, ERP or live system.</li>
             </ul>
@@ -229,7 +229,7 @@ function Index() {
             The original Semester 3 Strategic Purchasing coursework was a team effort by Harsh Patil, Mohammad Alkhasawneh and Noelia Machado.
           </p>
           <p>
-            This demo is an independent rebuild by Harsh Patil, created with AI assistance (Lovable). It uses the coursework only as a source of themes — no slides, data,
+            This demo is an independent rebuild by Harsh Patil, created with AI assistance (Lovable). It reuses coursework themes and the team’s fictional BungleWear brand and solar-modular T-shirt concept — no slides, data,
             supplier identities or results are reused. Learning prototype; not a deployed business tool. MIT licensed.
           </p>
         </div>

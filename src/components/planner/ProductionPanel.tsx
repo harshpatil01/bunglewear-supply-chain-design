@@ -145,7 +145,7 @@ export function ProductionPanel({ plan, capacityInput, volatility, workingDays, 
         <h3 className="mb-2 text-lg font-semibold">Assumptions</h3>
         <ul className="grid list-disc gap-1 pl-5 text-sm text-muted-foreground">
           <li>All demand, working days and capacity are synthetic numbers created for this demo.</li>
-          <li>One aggregate product family; no product mix, changeovers, overtime or inventory carry-over.</li>
+          <li>BungleWear’s sustainable solar-modular T-shirt is treated as one aggregate product; no module-level calculations, product mix, changeovers, overtime or inventory carry-over.</li>
           <li>Planned output = daily capacity × working days (the line runs at full capacity on every working day).</li>
           <li>A month is a bottleneck when its daily target exceeds daily capacity, or it has demand but 0 working days.</li>
         </ul>

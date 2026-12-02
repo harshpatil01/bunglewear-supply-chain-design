@@ -1,6 +1,11 @@
-# Strategic Sourcing & Production Planner
+# BungleWear Sustainable Supply Chain Design
 
-An interactive learning prototype that scores fictional suppliers with transparent weights and tests a 12-month synthetic demand plan against daily production capacity.
+An end-to-end procurement and supply chain concept for a sustainable solar-modular T-shirt: supplier scoring and selection, demand-based production planning against capacity, and the flow from sourcing to warehousing.
+
+- [Live demo](https://bunglewear-supply-chain-design.lovable.app)
+- [Code](https://github.com/harshpatil01/bunglewear-supply-chain-design)
+
+These are the intended renamed links; the app and repository are being renamed shortly.
 
 ## Learning context
 
@@ -9,29 +14,27 @@ This demo is an **independent 2026 rebuild** inspired by the themes of a **colla
 - **Collaborative coursework (2024–2025):** a team university project.
 - **This demo (2026):** built independently by Harsh Patil with AI assistance from Lovable.
 
-Only the coursework's themes were reused (sourcing, supplier scorecards, demand planning, production capacity, process flow, KPI dashboards). No slides, screenshots, supplier identities or data, commercial terms, costs, certifications, company claims, charts or numeric outputs were copied. The scenario — a fictional apparel brand — and every number in it are new and synthetic.
+The coursework's themes and the student team's fictional BungleWear brand and sustainable solar-modular T-shirt concept (a T-shirt with a detachable solar module) are reused. No slides, screenshots, supplier identities or data, commercial terms, costs, certifications, company claims, charts or numeric outputs were copied. Every numeric input and supplier identity in this demo is new and synthetic. The T-shirt is treated as one aggregate product; its solar module is conceptual, not separately modelled.
+
+University project (SRH Hamburg), Strategic Purchasing coursework, Dec 2024 – Jan 2025 · independently rebuilt as an interactive demo in 2026 with Lovable and AI assistance · synthetic data
 
 This is a prototype and learning exercise. It does not represent any real company or system and is not a deployed business tool.
 
-## Coursework scope vs. this demo
+## Full coursework scope
 
-The collaborative coursework covered the topics below. Only the topic names are listed; no figures, terms, names or claims from the original materials are reproduced. The original plan was a university exercise — it was not implemented and its results are not verified here.
+The collaborative coursework covered the topics below, alongside the modular T-shirt concept, component cost structure, demand-led purchasing, automation, quality checks and transport. Only themes and the approved fictional brand/product concept are reused; no figures, commercial terms or claims from the original materials are reproduced. The original plan was a university exercise — it was not implemented and its results are not verified here.
 
 | Coursework topic | In this demo |
 | --- | --- |
-| Modular T-shirt product concept | Context only — generic fictional apparel brand, one aggregate product |
-| Sourcing criteria & supplier comparison | **Modelled** — fictional supplier scorecards with adjustable weights |
-| Negotiation topics | Context only |
-| Component cost structure | Context only — cost is a 1–5 rating, no prices |
-| Incoterms & inbound responsibilities | Context only — described in the process-flow explainer |
-| Demand-led purchasing | Partly — synthetic demand drives the plan; purchase quantities not derived |
-| Production planning & automation | Partly — capacity, shortfalls and bottlenecks modelled; automation not |
-| Quality checks | Context only — explainer stage |
-| Transport & warehousing | Context only — explainer stages |
-| DELMIA Apriso process concept | Context only — no software connected or simulated |
-| KPI & technology integration | Partly — synthetic KPI cards and charts; no system integration |
+| Sourcing and supplier scoring | **Modelled** — fictional supplier scorecards and adjustable weights |
+| Production planning vs. capacity | **Modelled** — synthetic demand, capacity and bottlenecks |
+| Process flow sourcing → warehousing | **Modelled as explainer** — Play-controlled flow, not a live system |
+| Negotiation planning | **Not modelled** — explanatory context only |
+| Incoterms | **Not modelled** — inbound responsibilities are context only |
+| Warehousing and KPI monitoring | **Partly, via the dashboard** — synthetic KPIs and warehouse stage; no warehouse operations model |
+| DELMIA Apriso visibility concept | **Concept only, not modelled** — no software connected or simulated |
 
-The same breakdown appears in the app's "Coursework scope" section.
+The same short table appears in the app's "Full coursework scope" section near "Formulas and limitations".
 
 ## Features
 
@@ -89,7 +92,7 @@ All suppliers (named "(fictional)"), regions, ratings, demand figures, working d
 
 ## Limitations and possible improvements
 
-- Single aggregate product; no product mix, changeovers, overtime, inventory carry-over or safety stock.
+- BungleWear’s sustainable solar-modular T-shirt is one aggregate product; no module-level calculations, product mix, changeovers, overtime, inventory carry-over or safety stock.
 - Supplier lead times are not linked to the production plan's timing.
 - Ratings are subjective inputs; no sensitivity analysis yet.
 - Possible next steps: inventory carry-over between months, CSV import, scenario comparison, sensitivity of scores to weights.
