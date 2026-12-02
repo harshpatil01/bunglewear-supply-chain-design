@@ -27,6 +27,12 @@ export interface MonthInput {
 
 export const DEFAULT_WEIGHTS: Weights = { cost: 30, quality: 30, leadTime: 20, sustainability: 20 };
 
+export const WEIGHT_PRESETS: { id: string; label: string; weights: Weights }[] = [
+  { id: "cost-first", label: "Cost-first", weights: { cost: 60, quality: 15, leadTime: 15, sustainability: 10 } },
+  { id: "quality-first", label: "Quality-first", weights: { cost: 15, quality: 60, leadTime: 15, sustainability: 10 } },
+  { id: "sustainability-first", label: "Sustainability-first", weights: { cost: 15, quality: 15, leadTime: 10, sustainability: 60 } },
+];
+
 export const DEFAULT_SUPPLIERS: Supplier[] = [
   { id: "s1", name: "Northwind Textiles (fictional)", region: "Region A", material: "Organic cotton jersey", ratings: { cost: 3, quality: 4, leadTime: 3, sustainability: 5 } },
   { id: "s2", name: "Harbor Loom Co. (fictional)", region: "Region B", material: "Cotton twill", ratings: { cost: 4, quality: 3, leadTime: 4, sustainability: 3 } },
@@ -87,6 +93,26 @@ export function scoreSuppliers(suppliers: Supplier[], weights: Weights): ScoreRe
   });
 }
 
+export interface RankedSupplier {
+  id: string;
+  name: string;
+  score: number;
+  rank: number;
+}
+
+/** Sort high-to-low and give equal scores the same competition rank. */
+export function rankSuppliers(scores: ScoreResult[]): RankedSupplier[] {
+  const sorted = scores
+    .filter((s): s is ScoreResult & { score: number } => s.score !== null)
+    .sort((a, b) => b.score - a.score);
+  const ranked: RankedSupplier[] = [];
+  sorted.forEach((s, i) => {
+    const previous = ranked[i - 1];
+    ranked.push({ id: s.id, name: s.name, score: s.score, rank: previous && previous.score === s.score ? previous.rank : i + 1 });
+  });
+  return ranked;
+}
+
 export interface MonthPlan {
   month: string;
   demand: number;
@@ -135,6 +161,42 @@ export function buildPlan(months: MonthInput[], dailyCapacity: number, volatilit
     { demand: 0, planned: 0, gap: 0, bottlenecks: 0 },
   );
   return { valid: true, months: rows, totals };
+}
+
+export interface BottleneckFix {
+  month: string;
+  shortfall: number;
+  extraDailyCapacity: number | null;
+  requiredDailyCapacity: number | null;
+  prebuildRequired: number;
+  earlierSpare: number;
+  prebuildClosesGap: boolean;
+  remainingAfterPrebuild: number;
+}
+
+/**
+ * Independent fixes for each bottleneck. Extra capacity is rounded up to a whole unit/day.
+ * Earlier spare is the sum of positive monthly gaps before that month; it is not allocated
+ * between bottlenecks and never changes the main plan.
+ */
+export function buildBottleneckFixes(plan: PlanResult, dailyCapacity: number): BottleneckFix[] {
+  if (!plan.valid) return [];
+  return plan.months.flatMap((month, index) => {
+    if (!month.bottleneck) return [];
+    const shortfall = Math.max(0, month.demand - month.plannedOutput);
+    const extraDailyCapacity = month.workingDays > 0 ? Math.ceil(shortfall / month.workingDays) : null;
+    const earlierSpare = plan.months.slice(0, index).reduce((sum, m) => sum + Math.max(0, m.gap), 0);
+    return [{
+      month: month.month,
+      shortfall,
+      extraDailyCapacity,
+      requiredDailyCapacity: extraDailyCapacity === null ? null : dailyCapacity + extraDailyCapacity,
+      prebuildRequired: shortfall,
+      earlierSpare,
+      prebuildClosesGap: earlierSpare >= shortfall,
+      remainingAfterPrebuild: Math.max(0, shortfall - earlierSpare),
+    }];
+  });
 }
 
 const esc = (v: string | number) => {

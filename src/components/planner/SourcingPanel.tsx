@@ -1,9 +1,11 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AlertTriangle } from "lucide-react";
-import { CRITERIA, clampRating, type Criterion, type ScoreResult, type Supplier, type Weights } from "@/lib/planner";
+import { CRITERIA, WEIGHT_PRESETS, clampRating, type Criterion, type ScoreResult, type Supplier, type Weights } from "@/lib/planner";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { UpdatesLabel } from "@/components/motion/UpdatesLabel";
+import { SupplierRanking, type RankingFlip } from "@/components/planner/SupplierRanking";
 
 const COLORS: Record<Criterion, string> = {
   cost: "var(--chart-1)",
@@ -18,9 +20,11 @@ interface Props {
   scores: ScoreResult[];
   onRating: (id: string, c: Criterion, v: number) => void;
   onWeight: (c: Criterion, v: number) => void;
+  onPreset: (weights: Weights) => void;
+  rankingFlip: RankingFlip | null;
 }
 
-export function SourcingPanel({ suppliers, weights, scores, onRating, onWeight }: Props) {
+export function SourcingPanel({ suppliers, weights, scores, onRating, onWeight, onPreset, rankingFlip }: Props) {
   const reduced = useReducedMotion();
   const total = CRITERIA.reduce((a, c) => a + Math.max(0, weights[c.key]), 0);
   const chartData = scores.map((s) => ({
@@ -31,12 +35,22 @@ export function SourcingPanel({ suppliers, weights, scores, onRating, onWeight }
   return (
     <div className="grid gap-6 animate-fade-up">
       <Card className="p-5 shadow-soft">
-        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+        <div className="mb-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div className="min-w-0">
             <h3 className="text-lg font-semibold">Criteria weights</h3>
-            <p className="text-sm text-muted-foreground">Any non-negative numbers; they are normalized to 100%.</p>
+            <p className="text-sm text-muted-foreground">Try a preset or enter any non-negative numbers; they are normalized to 100%.</p>
+            <p className="mt-1 font-mono text-xs text-muted-foreground">Raw total: {total}</p>
           </div>
-          <p className="font-mono text-xs text-muted-foreground">Raw total: {total}</p>
+          <div className="flex flex-wrap gap-2" aria-label="Weight presets">
+            {WEIGHT_PRESETS.map((preset) => {
+              const active = CRITERIA.every((c) => weights[c.key] === preset.weights[c.key]);
+              return (
+                <Button key={preset.id} type="button" size="sm" variant={active ? "default" : "outline"} aria-pressed={active} onClick={() => onPreset({ ...preset.weights })} className="shrink-0">
+                  {preset.label}
+                </Button>
+              );
+            })}
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {CRITERIA.map((c) => (
@@ -62,6 +76,8 @@ export function SourcingPanel({ suppliers, weights, scores, onRating, onWeight }
           </p>
         )}
       </Card>
+
+      <SupplierRanking scores={scores} flip={rankingFlip} />
 
       <Card className="overflow-hidden shadow-soft">
         <div className="p-5 pb-2">

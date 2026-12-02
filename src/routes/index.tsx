@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { BarChart3, Download, FileSpreadsheet, GitBranch, Info, LayoutDashboard, RotateCcw, Scale, Workflow } from "lucide-react";
 import {
   DEFAULT_CAPACITY, DEFAULT_MONTHS, DEFAULT_SUPPLIERS, DEFAULT_VOLATILITY, DEFAULT_WEIGHTS,
-  buildPlan, scoreSuppliers, toCsv, type Criterion, type Supplier, type Weights,
+  buildPlan, rankSuppliers, scoreSuppliers, toCsv, type Criterion, type ScoreResult, type Supplier, type Weights,
 } from "@/lib/planner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -37,6 +37,7 @@ export const Route = createFileRoute("/")({
 });
 
 const cloneSuppliers = () => DEFAULT_SUPPLIERS.map((s) => ({ ...s, ratings: { ...s.ratings } }));
+const rankOneNames = (scores: ScoreResult[]) => rankSuppliers(scores).filter((s) => s.rank === 1).map((s) => s.name);
 
 function Index() {
   const { tab = "sourcing" } = Route.useSearch();
@@ -46,6 +47,7 @@ function Index() {
   const [capacityInput, setCapacityInput] = useState(String(DEFAULT_CAPACITY));
   const [volatility, setVolatility] = useState(DEFAULT_VOLATILITY);
   const [workingDays, setWorkingDays] = useState(DEFAULT_MONTHS.map((m) => m.workingDays));
+  const [rankingFlip, setRankingFlip] = useState<{ previous: string[]; current: string[] } | null>(null);
 
   const capacity = capacityInput.trim() === "" ? Number.NaN : Number(capacityInput);
   const scores = useMemo(() => scoreSuppliers(suppliers, weights), [suppliers, weights]);
@@ -54,12 +56,20 @@ function Index() {
     [capacity, volatility, workingDays],
   );
 
+  const applyWeights = (next: Weights) => {
+    const previous = rankOneNames(scores);
+    const current = rankOneNames(scoreSuppliers(suppliers, next));
+    setRankingFlip(previous.length > 0 && current.length > 0 && previous.join("|") !== current.join("|") ? { previous, current } : null);
+    setWeights(next);
+  };
+
   const reset = () => {
     setSuppliers(cloneSuppliers());
     setWeights({ ...DEFAULT_WEIGHTS });
     setCapacityInput(String(DEFAULT_CAPACITY));
     setVolatility(DEFAULT_VOLATILITY);
     setWorkingDays(DEFAULT_MONTHS.map((m) => m.workingDays));
+    setRankingFlip(null);
   };
 
   const exportCsv = () => {
@@ -89,8 +99,10 @@ function Index() {
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
           <div className="mb-4 flex flex-wrap gap-2 text-xs">
             <span className="rounded-full border border-primary-foreground/30 px-2.5 py-1">Learning prototype</span>
-            <span className="rounded-full bg-accent px-2.5 py-1 font-medium text-accent-foreground">All data synthetic</span>
           </div>
+          <p className="mb-3 max-w-4xl text-xs leading-relaxed text-primary-foreground/75 sm:text-sm">
+            University project (SRH Hamburg), Strategic Purchasing coursework, Dec 2024 – Jan 2025 · independently rebuilt as an interactive demo in 2026 with Lovable and AI assistance · synthetic data
+          </p>
           <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">Strategic Sourcing &amp; Production Planner</h1>
           <p className="mt-4 max-w-2xl text-base text-primary-foreground/85 sm:text-lg">
             An interactive demo for a fictional apparel brand: score suppliers with transparent weights, test a 12-month demand plan against
@@ -103,8 +115,8 @@ function Index() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6">
-        <section aria-labelledby="summary" className="-mt-20 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <main className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 px-4 py-8 sm:px-6">
+        <section aria-labelledby="summary" className="-mt-16 grid gap-3 sm:-mt-20 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex justify-end sm:col-span-2 lg:col-span-4">
             <h2 id="summary" className="sr-only">Executive summary</h2>
             <UpdatesLabel />
@@ -118,8 +130,8 @@ function Index() {
           ))}
         </section>
 
-        <Tabs value={tab} onValueChange={(v) => navigate({ search: { tab: v as Tab }, replace: true, resetScroll: false })}>
-          <TabsList className="h-auto w-full justify-start overflow-x-auto p-1 sm:w-auto">
+        <Tabs className="min-w-0" value={tab} onValueChange={(v) => navigate({ search: { tab: v as Tab }, replace: true, resetScroll: false })}>
+          <TabsList className="h-auto w-full min-w-0 max-w-full justify-start overflow-x-auto p-1 sm:w-auto">
             <TabsTrigger value="sourcing" className="gap-2 px-4 py-2"><Scale className="size-4" />Sourcing</TabsTrigger>
             <TabsTrigger value="production" className="gap-2 px-4 py-2"><BarChart3 className="size-4" />Production plan</TabsTrigger>
             <TabsTrigger value="flow" className="gap-2 px-4 py-2"><Workflow className="size-4" />Process flow</TabsTrigger>
@@ -129,8 +141,13 @@ function Index() {
               suppliers={suppliers}
               weights={weights}
               scores={scores}
-              onWeight={(c: Criterion, v) => setWeights((w) => ({ ...w, [c]: v }))}
-              onRating={(id, c, v) => setSuppliers((ss) => ss.map((s) => (s.id === id ? { ...s, ratings: { ...s.ratings, [c]: v } } : s)))}
+              onWeight={(c: Criterion, v) => applyWeights({ ...weights, [c]: v })}
+              onPreset={applyWeights}
+              rankingFlip={rankingFlip}
+              onRating={(id, c, v) => {
+                setRankingFlip(null);
+                setSuppliers((ss) => ss.map((s) => (s.id === id ? { ...s, ratings: { ...s.ratings, [c]: v } } : s)));
+              }}
             />
           </TabsContent>
           <TabsContent value="production" className="mt-6">
@@ -167,23 +184,35 @@ function Index() {
           </div>
         </section>
 
-        <section aria-labelledby="formulas" className="grid gap-4 lg:grid-cols-2">
+        <section aria-labelledby="formulas" className="grid gap-4">
+          <div>
+            <h2 id="formulas" className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Info className="size-6 text-chart-1" />Formulas and limitations</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Transparent calculations for exploring decisions, not predicting real outcomes.</p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            <Card className="p-4 shadow-soft">
+              <h3 className="font-medium">Weighted supplier score</h3>
+              <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">normalized weight = weight ÷ total weight<br />score = Σ normalized weight × (rating − 1) ÷ 4 × 100</p>
+              <p className="mt-2 text-sm text-muted-foreground">Ratings run from 1–5, so the normalized score runs from 0–100. Rankings change with your chosen priorities.</p>
+            </Card>
+            <Card className="p-4 shadow-soft">
+              <h3 className="font-medium">Demand volatility</h3>
+              <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">demand = base × (1 + volatility × seasonal pattern)</p>
+              <p className="mt-2 text-sm text-muted-foreground">The slider scales a fixed pattern from −1 to +1. It is deterministic, not a random forecast or live demand signal.</p>
+            </Card>
+            <Card className="p-4 shadow-soft">
+              <h3 className="font-medium">Capacity and shortfall</h3>
+              <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">planned output = daily capacity × working days<br />daily target = demand ÷ working days<br />gap = planned output − demand</p>
+              <p className="mt-2 text-sm text-muted-foreground">A bottleneck has demand above planned output. Zero working days makes the daily target unavailable.</p>
+            </Card>
+          </div>
           <Card className="p-5 shadow-soft">
-            <h2 id="formulas" className="mb-3 flex items-center gap-2 text-lg font-semibold"><Info className="size-5" />How it's calculated</h2>
-            <dl className="grid gap-3 text-sm">
-              <div><dt className="font-medium">Normalized weight</dt><dd className="font-mono text-muted-foreground">weight ÷ sum of all weights</dd></div>
-              <div><dt className="font-medium">Supplier score (0–100)</dt><dd className="font-mono text-muted-foreground">Σ normalized weight × (rating − 1) ÷ 4 × 100</dd></div>
-              <div><dt className="font-medium">Monthly demand</dt><dd className="font-mono text-muted-foreground">base × (1 + volatility × seasonal pattern)</dd></div>
-              <div><dt className="font-medium">Daily target</dt><dd className="font-mono text-muted-foreground">demand ÷ working days (n/a if 0 days)</dd></div>
-              <div><dt className="font-medium">Planned output · gap</dt><dd className="font-mono text-muted-foreground">capacity × working days · planned − demand</dd></div>
-            </dl>
-          </Card>
-          <Card className="p-5 shadow-soft">
-            <h2 className="mb-3 text-lg font-semibold">Limitations</h2>
-            <ul className="grid list-disc gap-1.5 pl-5 text-sm text-muted-foreground">
+            <h3 className="mb-2 text-lg font-semibold">Limitations</h3>
+            <ul className="grid list-disc gap-1.5 pl-5 text-sm text-muted-foreground sm:grid-cols-2 sm:gap-x-8">
               <li>Fictional suppliers and synthetic numbers; outputs are illustrations, not business results.</li>
               <li>Ratings are subjective 1–5 inputs; the score is only as good as the weights chosen.</li>
-              <li>Single aggregate product, no inventory carry-over, overtime, or supplier lead-time constraints in the plan.</li>
+              <li>One aggregate product; no overtime or supplier lead-time constraints in the plan.</li>
+              <li>No inventory carry-over in the main plan; pre-build suggestions are independent what-ifs.</li>
               <li>Not connected to any real company, ERP or live system.</li>
             </ul>
           </Card>
@@ -192,6 +221,9 @@ function Index() {
 
       <footer className="border-t border-border">
         <div className="mx-auto grid max-w-6xl gap-2 px-4 py-6 text-xs text-muted-foreground sm:px-6">
+          <p className="mb-2 text-sm text-foreground">
+            Built by Harsh Patil · <a href="https://linkedin.com/in/harshpatil05" target="_blank" rel="noreferrer" className="font-medium underline underline-offset-4">LinkedIn</a> · <a href="https://github.com/harshpatil01" target="_blank" rel="noreferrer" className="font-medium underline underline-offset-4">GitHub</a>
+          </p>
           <p>
             <strong className="text-foreground">Attribution:</strong> University Project (SRH Hamburg), collaborative coursework, 2024–2025; independently rebuilt as an interactive demo in 2026.
             The original Semester 3 Strategic Purchasing coursework was a team effort by Harsh Patil, Mohammad Alkhasawneh and Noelia Machado.

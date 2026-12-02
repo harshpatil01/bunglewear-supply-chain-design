@@ -6,6 +6,7 @@ import { Slider } from "@/components/ui/slider";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { UpdatesLabel } from "@/components/motion/UpdatesLabel";
 import { CapacityIndicator } from "@/components/planner/CapacityIndicator";
+import { BottleneckHelper } from "@/components/planner/BottleneckHelper";
 
 interface Props {
   plan: PlanResult;
@@ -56,6 +57,8 @@ export function ProductionPanel({ plan, capacityInput, volatility, workingDays, 
           <Card className="p-5 shadow-soft">
             <CapacityIndicator plan={plan} />
           </Card>
+
+          <BottleneckHelper plan={plan} dailyCapacity={Number(capacityInput)} />
 
           <Card className="p-5 shadow-soft">
             <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
