@@ -26,10 +26,10 @@ export function SupplierRanking({ scores, flip }: Props) {
         <div>
           <h3 className="flex items-center gap-2 text-lg font-semibold">
             <ArrowUpDown className="size-5 text-chart-1" />
-            Supplier ranking
+            All suppliers by score
           </h3>
           <p className="text-sm text-muted-foreground">
-            Current weights and ratings only; equal scores share a rank.
+            This ranking includes suppliers excluded from the shortlist. Equal scores share a rank.
           </p>
         </div>
         <p className="text-xs text-muted-foreground">

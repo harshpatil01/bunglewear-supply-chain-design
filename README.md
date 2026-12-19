@@ -5,14 +5,22 @@ An end-to-end procurement and supply chain concept for a sustainable solar-modul
 - [Live demo](https://bunglewear-supply-chain-design.lovable.app)
 - [Code](https://github.com/harshpatil01/bunglewear-supply-chain-design)
 
-These are the intended renamed links; the app and repository are being renamed shortly.
+## Try the supplier shortlist
+
+1. Select **Cost first**. Meridian Fibres leads on weighted score.
+2. Set **Minimum quality** to 4 out of 5. Northwind Textiles now leads the eligible suppliers.
+3. Mark Northwind unavailable. Alder & Weft is the remaining option. Increase minimum sustainability to 5 to see the no-match state.
+
+These results apply to the fictional starting ratings. Minimum criteria and availability determine eligibility before ranking. Equal scores share a rank. Suppliers with the next distinct rank appear as alternatives. If all weights are zero, the tool shows no ranked choice. **Export CSV** includes the supplier ratings, weights, thresholds, exclusions and eligible ranks. **Export full plan** keeps the original unfiltered scorecard and monthly production estimates.
+
+The sourcing comparison assumes the fabrics are suitable alternatives for this exercise. Material compatibility, contract terms, certification evidence and supplier capacity would require separate checks before a purchase. The shortlist does not change production capacity.
 
 ## Learning context
 
 This demo is an **independent 2026 rebuild** inspired by the themes of a **collaborative** SRH Hamburg Semester 3 Strategic Purchasing coursework project (2024–2025). The original coursework deck lists Harsh Patil, Mohammad Alkhasawneh and Noelia Machado as its authors.
 
 - **Collaborative coursework (2024–2025):** a team university project.
-- **This demo (2026):** built independently by Harsh Patil with AI assistance from Lovable.
+- **This demo (2026):** built independently by Harsh Patil with AI assistance from Lovable and Codex.
 
 The coursework's themes and the student team's fictional BungleWear brand and sustainable solar-modular T-shirt concept (a T-shirt with a detachable solar module) are reused. No slides, screenshots, supplier identities or data, commercial terms, costs, certifications, company claims, charts or numeric outputs were copied. Every numeric input and supplier identity in this demo is new and synthetic. The T-shirt is treated as one aggregate product; its solar module is conceptual, not separately modelled.
 
@@ -63,6 +71,7 @@ bun run test     # unit tests
 src/
   lib/planner.ts                 # pure scoring + planning logic, synthetic defaults, CSV builder
   components/planner/
+    Decision.tsx                 # shortlist, buying requirements and backup options
     SourcingPanel.tsx            # weights, scorecard table, contribution chart
     ProductionPanel.tsx          # capacity/volatility controls, chart, monthly table, assumptions
     FlowPanel.tsx                # process-flow explainer animation
