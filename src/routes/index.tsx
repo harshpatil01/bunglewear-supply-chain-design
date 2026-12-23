@@ -45,15 +45,16 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "BungleWear Sustainable Supply Chain Design — interactive demo" },
+      { title: "BungleWear · Sustainable Sourcing & Production Planning" },
       {
         name: "description",
         content:
           "BungleWear’s sustainable solar-modular T-shirt supply chain concept: supplier scoring, demand-based production planning against capacity, and sourcing to warehousing. Interactive learning demo with synthetic data.",
       },
+      { name: "twitter:title", content: "BungleWear" },
       {
         property: "og:title",
-        content: "BungleWear Sustainable Supply Chain Design — interactive demo",
+        content: "BungleWear",
       },
       {
         property: "og:description",

@@ -1,4 +1,6 @@
-# BungleWear Sustainable Supply Chain Design
+# BungleWear
+
+**Sustainable Sourcing & Production Planning**
 
 An end-to-end procurement and supply chain concept for a sustainable solar-modular T-shirt: supplier scoring and selection, demand-based production planning against capacity, and the flow from sourcing to warehousing.
 
