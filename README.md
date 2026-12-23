@@ -19,14 +19,14 @@ The sourcing comparison assumes the fabrics are suitable alternatives for this e
 
 ## Learning context
 
-This demo is an **independent 2026 rebuild** inspired by the themes of a **collaborative** SRH Hamburg Semester 3 Strategic Purchasing coursework project (2024–2025). The original coursework deck lists Harsh Patil, Mohammad Alkhasawneh and Noelia Machado as its authors.
+This demo is an **independent 2026 rebuild** inspired by the themes of a **collaborative** SRH University Semester 3 Strategic Purchasing coursework project (2024–2025). The original coursework deck lists Harsh Patil, Mohammad Alkhasawneh and Noelia Machado as its authors.
 
 - **Collaborative coursework (2024–2025):** a team university project.
 - **This demo (2026):** built independently by Harsh Patil with AI assistance from Lovable and Codex.
 
 The coursework's themes and the student team's fictional BungleWear brand and sustainable solar-modular T-shirt concept (a T-shirt with a detachable solar module) are reused. No slides, screenshots, supplier identities or data, commercial terms, costs, certifications, company claims, charts or numeric outputs were copied. Every numeric input and supplier identity in this demo is new and synthetic. The T-shirt is treated as one aggregate product; its solar module is conceptual, not separately modelled.
 
-University project (SRH Hamburg), Strategic Purchasing coursework, Dec 2024 – Jan 2025 · independently rebuilt as an interactive demo in 2026 with Lovable and AI assistance · synthetic data
+University project (SRH University), Strategic Purchasing coursework, Dec 2024 – Jan 2025 · independently rebuilt as an interactive demo in 2026 with Lovable and AI assistance · synthetic data
 
 This is a prototype and learning exercise. It does not represent any real company or system and is not a deployed business tool.
 
@@ -118,7 +118,7 @@ This demo was built with Lovable, an AI-assisted app builder. The code was gener
 
 ## Attribution
 
-University Project (SRH Hamburg), collaborative coursework, 2024–2025; independently rebuilt as an interactive demo in 2026.
+University Project (SRH University), collaborative coursework, 2024–2025; independently rebuilt as an interactive demo in 2026.
 
 ## License
 
