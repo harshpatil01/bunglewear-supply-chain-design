@@ -392,7 +392,7 @@ function Index() {
           </p>
           <p>
             <strong className="text-foreground">Attribution:</strong> University Project (SRH
-            Hamburg), collaborative coursework, 2024–2025; independently rebuilt as an interactive
+            University), collaborative coursework, 2024–2025; independently rebuilt as an interactive
             demo in 2026. The original Semester 3 Strategic Purchasing coursework was a team effort
             by Harsh Patil, Mohammad Alkhasawneh and Noelia Machado.
           </p>

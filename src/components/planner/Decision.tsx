@@ -69,7 +69,7 @@ export function Decision({
       </header>
       <div className="bw-wrap">
         <p className="bw-notice">
-          University Project (SRH Hamburg) · Strategic Purchasing · Dec 2024 – Jan 2025 · Rebuilt as
+          University Project (SRH University) · Strategic Purchasing · Dec 2024 – Jan 2025 · Rebuilt as
           an interactive demo in 2026 with AI assistance · Synthetic data
         </p>
         <section className="bw-hero">
