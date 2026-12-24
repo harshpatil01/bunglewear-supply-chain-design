@@ -103,13 +103,15 @@ select {
   font-size: 12px;
 }
 .bw-hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 24px;
-  padding: 36px 42px;
-  background: linear-gradient(112deg, #f6eedf, #f8e3cc);
-  border: 1px solid #f1e2cd;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.3fr);
+  gap: 36px;
+  align-items: center;
+  border-radius: 14px;
+  padding: 32px 34px;
+  background: #fffefa;
+  border: 1px solid var(--stroke);
+  border-top: 4px solid var(--pine);
 }
 .bw-eyebrow {
   font-size: 12px;
@@ -135,20 +137,12 @@ select {
   font-size: 16px;
   line-height: 1.55;
   color: #425147;
-  max-width: min(53%, 500px);
+  max-width: 46ch;
 }
 .bw-actions {
   margin-top: 22px;
   gap: 12px;
   flex-wrap: wrap;
-}
-.garment {
-  position: absolute;
-  top: 3%;
-  height: 94%;
-  width: 46%;
-  right: 1%;
-  z-index: -1;
 }
 .bw-grid {
   display: grid;
@@ -377,12 +371,6 @@ select {
   .bw-eyebrow {
     font-size: 10px;
   }
-  .garment {
-    position: static;
-    width: 100%;
-    height: 190px;
-    margin: 14px 0 5px;
-  }
   .bw-actions .bw-button {
     flex: auto;
     font-size: 12px;
@@ -435,5 +423,179 @@ select {
   }
   .bw-rules label {
     font-size: 12px;
+  }
+}
+
+/* Supplier scorecard (hero, right). */
+.k-cost { --k: #244e3b; }
+.k-quality { --k: #5f9a6a; }
+.k-leadTime { --k: #c07a45; }
+.k-sustainability { --k: #a9c46e; }
+.bw-score {
+  min-width: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: white;
+  padding: 16px 18px 12px;
+}
+.bw-score-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bw-hero .bw-score-head p {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #99512c;
+  font-weight: 700;
+}
+.bw-score-head h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-top: 3px;
+}
+.bw-score-tabs {
+  display: flex;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  padding: 2px;
+  background: #f6f5ee;
+}
+.bw-score-tabs button {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: var(--shade);
+}
+.bw-score-tabs button[aria-pressed="true"] {
+  background: var(--pine);
+  color: white;
+}
+.bw-score table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+.bw-score th,
+.bw-score td {
+  text-align: left;
+  padding: 9px 6px;
+  border-top: 1px solid #eef0e8;
+  font-weight: 400;
+  vertical-align: middle;
+}
+.bw-score thead th {
+  border-top: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--shade);
+  white-space: nowrap;
+}
+.bw-score thead small {
+  display: block;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-weight: 500;
+  color: #1b3c2b;
+  margin-left: 13px;
+}
+.bw-key {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 5px;
+  background: var(--k);
+}
+.bw-score tbody th {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.bw-score tbody th small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--shade);
+}
+.bw-score tr {
+  position: relative;
+  background: white;
+}
+.bw-score tr.lead {
+  background: #f1f6ec;
+}
+.bw-score tr.out {
+  opacity: 0.55;
+}
+.bw-score .bw-rank {
+  flex: none;
+}
+.bw-pips {
+  display: inline-flex;
+  gap: 2px;
+}
+.bw-pips i {
+  width: 7px;
+  height: 12px;
+  border-radius: 2px;
+  background: #e8eae2;
+}
+.bw-pips i[class^="k-"] {
+  background: var(--k);
+}
+.bw-total {
+  min-width: 118px;
+}
+.bw-total b {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 14px;
+}
+.bw-stack {
+  display: flex;
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: #eef0e8;
+  overflow: hidden;
+}
+.bw-stack i {
+  background: var(--k);
+}
+.bw-out {
+  font-size: 11px;
+  color: #99512c;
+}
+.bw-hero .bw-score-foot {
+  max-width: none;
+  line-height: 1.4;
+  font-size: 11px;
+  color: var(--shade);
+  margin-top: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bw-stack i {
+    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bw-score tr {
+    transition: background-color 0.3s;
+  }
+}
+@media (max-width: 1000px) {
+  .bw-hero {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 790px) {
+  .bw-score {
+    overflow-x: auto;
+    margin-bottom: 18px;
   }
 }

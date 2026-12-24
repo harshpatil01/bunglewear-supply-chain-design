@@ -18,7 +18,7 @@ import {
   type Weights,
   type Requirements,
 } from "@/lib/planner";
-import { Garment } from "./Garment";
+import { Scorecard } from "./Scorecard";
 import "./decision.css";
 
 interface Props {
@@ -69,31 +69,33 @@ export function Decision({
       </header>
       <div className="bw-wrap">
         <p className="bw-notice">
-          University Project (SRH University) · Strategic Purchasing · Dec 2024 – Jan 2025 · Rebuilt as
-          an interactive demo in 2026 with AI assistance · Synthetic data
+          University Project (SRH University) · Strategic Purchasing · Dec 2024 – Jan 2025 · Rebuilt
+          as an interactive demo in 2026 with AI assistance · Synthetic data
         </p>
         <section className="bw-hero">
-          <div className="bw-eyebrow">
-            <span />
-            Sustainable apparel
+          <div className="bw-hero-copy">
+            <div className="bw-eyebrow">
+              <span />
+              Sustainable apparel
+            </div>
+            <h1>
+              Supplier selection
+              <br />& production planning
+            </h1>
+            <p>
+              Source fabric for a T-shirt with a detachable solar panel. Compare suppliers and check
+              whether production can meet demand.
+            </p>
+            <div className="bw-actions">
+              <a className="bw-button green" href="#shortlist">
+                Compare suppliers <ArrowDown />
+              </a>
+              <button className="bw-button" onClick={() => open("production")}>
+                Plan production <ArrowUpRight />
+              </button>
+            </div>
           </div>
-          <h1>
-            Supplier selection
-            <br />& production planning
-          </h1>
-          <p>
-            Source fabric for a T-shirt with a detachable solar panel. Compare suppliers and check
-            whether production can meet demand.
-          </p>
-          <div className="bw-actions">
-            <a className="bw-button green" href="#shortlist">
-              Compare suppliers <ArrowDown />
-            </a>
-            <button className="bw-button" onClick={() => open("production")}>
-              Plan production <ArrowUpRight />
-            </button>
-          </div>
-          <Garment />
+          <Scorecard suppliers={suppliers} weights={weights} rules={rules} apply={apply} />
         </section>
         <div className="bw-grid" id="shortlist">
           <section className="bw-card">
